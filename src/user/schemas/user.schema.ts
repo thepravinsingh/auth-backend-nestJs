@@ -8,19 +8,19 @@ export type UserDocument = HydratedDocument<User>;
 @Schema()
 export class User {
   @Prop({required: true })
-  fName: string;
+  fName!: string;
 
   @Prop({required: true})
-  lName: string;
+  lName!: string;
 
   @Prop({required: true, unique:true})
-  email: string;
+  email!: string;
 
   @Prop({required: true})
-  password:string
+  password!:string
 
   @Prop({default:Role.Student})
-  role:string
+  role!:string
 }
 
 export const UserSchema = SchemaFactory.createForClass(User);

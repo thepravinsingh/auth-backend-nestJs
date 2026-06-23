@@ -7,14 +7,18 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { ConfigModule } from '@nestjs/config';
 import { CourseModule } from './course/course.module';
 
-@Module({ 
+// This is the main module through everything is managing
+@Module({
   imports: [
     ConfigModule.forRoot({
-      isGlobal:true
+      isGlobal: true,
     }),
     MongooseModule.forRoot(process.env.MONGODB_URL as string),
-    AuthModule, UserModule, CourseModule],
+    AuthModule,
+    UserModule,
+    CourseModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
-export class AppModule {} 
+export class AppModule {}

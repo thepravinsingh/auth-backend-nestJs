@@ -15,7 +15,7 @@ export class UserService {
                 email: registerUserDto.email,
                 password: registerUserDto.password
             })
-        } catch (error) {
+        } catch (error: any) {
             const DUPLICATE_KEY_ERROR_CODE = 11000
             if (error.code === DUPLICATE_KEY_ERROR_CODE) {
                 throw new BadRequestException('Email already exists')

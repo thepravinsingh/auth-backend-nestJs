@@ -1,20 +1,19 @@
 import { IsEmail, IsNotEmpty, IsString } from "class-validator";
 
 export class RegisterUserDto {
+    @IsString()
+    @IsNotEmpty()
+    fname!: string;
 
     @IsString()
     @IsNotEmpty()
-    fname: string;
-
-    @IsString()
-    @IsNotEmpty()
-    lname: string;
+    lname!: string;
 
     @IsEmail()
     @IsNotEmpty()
-    email: string;
+    email!: string;
 
     @IsString()
     @IsNotEmpty()
-    password: string;
+    password!: string;
 }
